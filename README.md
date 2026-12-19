@@ -2,7 +2,7 @@
 
 **Evidence before capital.** CapLens is a company research app for finance learners and investors, starting with Nigerian Exchange (NGX) filings. It turns a public filing into a clear financial snapshot, shows what changed, and links every verified figure back to the source PDF.
 
-[Open the live app](https://caplens.glossyscone33.chatgpt.site)
+[Open the live app](https://caplens.netlify.app)
 
 ![CapLens landing page](docs/screenshots/landing.png)
 
@@ -55,7 +55,7 @@ The service worker is registered only in production builds. `npm run build` writ
 
 ```text
 index.html                 Web app metadata, manifest and phone icons
-public/                    Manifest, app icons and favicon
+public/                    Manifest, app icons, favicon and Netlify headers
 src/
   main.tsx                 App entry and production service-worker registration
   App.tsx                  Routes, local persistence and page shell

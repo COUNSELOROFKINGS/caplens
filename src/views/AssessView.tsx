@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import {
   ArrowRight,
+  Calculator,
   GraduationCap,
   Info,
   Landmark,
   RotateCcw,
+  Search,
 } from 'lucide-react';
 import type {
   AssessmentInput,
@@ -118,7 +120,7 @@ export function AssessView({ input, isEdited, startManual = false, initialCompan
   } as const;
 
   return (
-    <div className="view">
+    <div className="view assess-view">
       <header className="view-head">
         <div className="eyebrow-row">
           <span>For finance learners &amp; investors</span>
@@ -140,17 +142,22 @@ export function AssessView({ input, isEdited, startManual = false, initialCompan
             Creditors &amp; shareholders
           </span>
         </div>
-        <p className="lede">
+        <p className="lede assess-intro-note">
           New here? Follow a detailed <a href="#/dangote-refinery">worked example using Dangote Refinery’s filing</a>.
           To explore other companies, search below and select a verified filing.
         </p>
       </header>
 
-      <section className="panel" aria-labelledby="company-title">
+      <section className="panel assess-search-panel" aria-labelledby="company-title">
         <div className="panel-head">
-          <div>
-            <div className="kicker">Company research</div>
-            <h2 id="company-title">Who are we looking at?</h2>
+          <div className="assess-panel-title">
+            <span className="assess-panel-icon" aria-hidden="true">
+              <Search size={20} />
+            </span>
+            <div>
+              <div className="kicker">Company research</div>
+              <h2 id="company-title">Who are we looking at?</h2>
+            </div>
           </div>
           <span className="panel-note">
             {showManual
@@ -180,7 +187,7 @@ export function AssessView({ input, isEdited, startManual = false, initialCompan
             action={
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn-primary btn-find"
                 aria-expanded={showLookup}
                 aria-controls={showLookup ? 'financial-source-results' : undefined}
                   onClick={() => {
@@ -188,6 +195,7 @@ export function AssessView({ input, isEdited, startManual = false, initialCompan
                     setMode(showLookup ? 'choose' : 'filings');
                   }}
               >
+                <Search size={16} aria-hidden="true" />
                 Find financial statements
               </button>
             }
@@ -211,6 +219,7 @@ export function AssessView({ input, isEdited, startManual = false, initialCompan
           aria-controls={showManual ? 'manual-assessment' : undefined}
           onClick={() => showManual ? setMode('choose') : showManualEntry()}
         >
+          <Calculator size={16} aria-hidden="true" />
           {showManual ? 'Hide manual entry' : 'Enter figures manually'}
         </button>
         {showLookup && <FilingExplorer key={companyQuery} company={companyQuery} />}

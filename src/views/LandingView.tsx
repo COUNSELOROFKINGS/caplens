@@ -1,4 +1,11 @@
-import { useEffect, useId, useMemo, useState, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -151,6 +158,27 @@ function SnapshotPreview() {
   const filing = findCompanyFilings('Dangote Cement Plc')?.filings[0];
   const analysis = filing && verifiedFilingAnalysis(filing);
   if (!analysis) return null;
+
+  function tiltPreview(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+    const style = event.currentTarget.style;
+    style.setProperty('--landing-tilt-x', `${((0.5 - y) * 3.2).toFixed(2)}deg`);
+    style.setProperty('--landing-tilt-y', `${((x - 0.5) * 4).toFixed(2)}deg`);
+    style.setProperty('--landing-glare-x', `${(x * 100).toFixed(1)}%`);
+    style.setProperty('--landing-glare-y', `${(y * 100).toFixed(1)}%`);
+  }
+
+  function resetPreviewTilt(event: ReactPointerEvent<HTMLDivElement>) {
+    const style = event.currentTarget.style;
+    style.removeProperty('--landing-tilt-x');
+    style.removeProperty('--landing-tilt-y');
+    style.removeProperty('--landing-glare-x');
+    style.removeProperty('--landing-glare-y');
+  }
+
   const rows = SAMPLE_PREVIEW_LABELS.flatMap((label) => {
     const metric = analysis.metrics.find((item) => item.label === label);
     const comparison = analysis.comparisons?.find((item) => item.label === label);
@@ -159,7 +187,12 @@ function SnapshotPreview() {
     return [{ metric, comparison, page }];
   });
   return (
-    <div className="landing-preview-wrap">
+    <div
+      className="landing-preview-wrap"
+      onPointerMove={tiltPreview}
+      onPointerLeave={resetPreviewTilt}
+      onPointerCancel={resetPreviewTilt}
+    >
       <div className="landing-preview" aria-label="Example verified snapshot from Dangote Cement's nine-month 2026 filing">
         <div className="landing-preview-topline">
           <span className="landing-preview-brand"><BrandMark className="landing-preview-mark" /> CapLens snapshot</span>

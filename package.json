@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "CapLens — evidence-linked company research for finance learners and investors, starting with Nigerian Exchange filings.",
   "license": "MIT",
+  "homepage": "https://caplens.netlify.app",
   "type": "module",
   "scripts": {
     "dev": "vite",

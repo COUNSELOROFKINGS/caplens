@@ -172,7 +172,7 @@ button {
 .brand-name {
   font-family: var(--font-display);
   font-size: 25px;
-  font-weight: 560;
+  font-weight: 784;
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--green-950);
@@ -180,7 +180,7 @@ button {
 
 .brand-name span {
   font-style: italic;
-  font-weight: 440;
+  font-weight: 616;
   color: var(--copper);
 }
 

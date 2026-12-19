@@ -78,3 +78,7 @@ React 19, TypeScript, Vite 8 and Vitest. The PWA uses a web app manifest, a gene
 ## Status
 
 CapLens is a research prototype. Coverage and accuracy are reported only for the checked filings and benchmarks described in the accuracy notes. Nothing here is investment, legal, credit or tax advice.
+
+## License
+
+[MIT](LICENSE) © 2026 COUNSELOROFKINGS

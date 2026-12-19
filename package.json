@@ -1,0 +1,33 @@
+{
+  "name": "caplens",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CapLens — evidence-linked company research for finance learners and investors, starting with Nigerian Exchange filings.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/generate-sw.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "accuracy:check": "vitest run src/domain/accuracyBenchmark.test.ts src/domain/pdfExtraction.test.ts src/domain/heldOutExtraction.test.ts src/domain/statementExtraction.test.ts src/domain/freshStatementExtraction.test.ts src/domain/validationExtraction.test.ts src/domain/finalExtraction.test.ts",
+    "review:worksheet": "node scripts/build-review-worksheet.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

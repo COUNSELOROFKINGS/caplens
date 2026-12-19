@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+.DS_Store
+.vite-dev.log
+.preview
+internal/
+demo-video/
+caplens-*-scratch.json
